@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hasib - Dev</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="page.css">
+  <script type="module" src="js/page.js"></script>
+</head>
+<body>
+  <div id="wallpaper" aria-hidden="true"></div>
+  <div id="scrim" aria-hidden="true"></div>
+
+  <div id="app">
+    <header>
+      <time id="clock" class="surface"></time>
+      <span class="spacer"></span>
+      <button id="fullPage" class="iconButton surface" type="button" data-icon="open_in_full" aria-label="Open full page" title="Open full page"></button>
+      <button id="themeToggle" class="iconButton surface" type="button"></button>
+      <button id="customize" class="pill surface" type="button" data-icon="tune" aria-expanded="false" aria-controls="panel"><span>Customize</span></button>
+    </header>
+
+    <main>
+      <form id="searchBox" class="surface" role="search">
+        <span data-icon="search"></span>
+        <input id="search" type="search" placeholder="Search the web or type an address" aria-label="Search the web, your tabs and history, or type an address" autocomplete="off" spellcheck="false">
+      </form>
+
+      <section id="results" class="surface" aria-label="Search results" hidden></section>
+
+      <section id="sites" class="surface" aria-labelledby="sitesTitle">
+        <div class="sectionHead">
+          <h1 id="sitesTitle">My websites</h1>
+          <span class="spacer"></span>
+          <button id="addGroup" class="pill" type="button" data-icon="create_new_folder"><span>Add group</span></button>
+          <button id="editSites" class="pill" type="button" aria-pressed="false"></button>
+        </div>
+        <p id="sitesIntro">Add the websites you use most. They stay here until you remove them.</p>
+        <div id="groups"></div>
+        <div id="suggestions" hidden>
+          <span>Visited often</span>
+          <div id="chips"></div>
+        </div>
+      </section>
+
+      <section id="recents" class="surface" aria-label="Recent activity">
+        <div id="views" class="segmented"></div>
+        <div id="list"></div>
+      </section>
+    </main>
+  </div>
+
+  <aside id="panel" aria-label="Customize" inert>
+    <div class="sectionHead">
+      <h2>Customize</h2>
+      <button id="closePanel" class="iconButton" type="button" data-icon="close" aria-label="Close" title="Close"></button>
+    </div>
+    <form id="settings">
+      <fieldset>
+        <legend>Theme</legend>
+        <div class="segmented">
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+          <label><input type="radio" name="theme" value="auto"><span>System</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Wallpaper</legend>
+        <div id="wallpapers"></div>
+        <input id="photoFile" type="file" accept="image/*" hidden>
+        <label class="row">Blur <input type="range" name="blur" min="0" max="40"></label>
+        <label class="row">Dim <input type="range" name="dim" min="0" max="70"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Accent color</legend>
+        <div class="swatches" id="accents"></div>
+        <label class="row">Match the wallpaper <input type="checkbox" class="switch" name="match"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>My websites</legend>
+        <div class="segmented">
+          <label><input type="radio" name="tileSize" value="small"><span>Small</span></label>
+          <label><input type="radio" name="tileSize" value="medium"><span>Medium</span></label>
+          <label><input type="radio" name="tileSize" value="large"><span>Large</span></label>
+        </div>
+        <label class="row">Suggest sites I visit often <input type="checkbox" class="switch" name="suggest"></label>
+        <label class="row">Open websites in a new tab <input type="checkbox" class="switch" name="newTab"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Recent activity</legend>
+        <div id="viewOrder"></div>
+        <div class="segmented">
+          <label><input type="radio" name="layout" value="list"><span>List</span></label>
+          <label><input type="radio" name="layout" value="cards"><span>Tiles</span></label>
+        </div>
+        <label class="row">Items to show <input type="number" name="limit" min="1" max="100"></label>
+        <label class="row">History to include
+          <select name="days">
+            <option value="1">Last day</option>
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+        </label>
+        <label class="row">Show each website once <input type="checkbox" class="switch" name="groupSites"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Page</legend>
+        <label class="row">Clock and date <input type="checkbox" class="switch" name="clock"></label>
+        <label class="row">Text size
+          <select name="textSize">
+            <option value="14">Small</option>
+            <option value="15">Medium</option>
+            <option value="17">Large</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hidden websites</legend>
+        <textarea name="hidden" rows="3" placeholder="example.com" spellcheck="false" aria-describedby="hiddenHelp"></textarea>
+        <p id="hiddenHelp" class="help">One per line. They won't appear in tabs, history or suggestions.</p>
+      </fieldset>
+      <button id="reset" class="pill" type="button">Reset settings</button>
+      <p class="help">Resetting keeps your websites.</p>
+    </form>
+  </aside>
+
+  <dialog id="siteDialog" aria-labelledby="siteDialogTitle">
+    <form id="siteForm" novalidate>
+      <h2 id="siteDialogTitle"></h2>
+      <label class="field">Address
+        <input name="url" type="text" inputmode="url" placeholder="example.com" autocomplete="off" spellcheck="false" aria-describedby="siteError">
+      </label>
+      <p id="siteError" role="alert"></p>
+      <label class="field">Name
+        <input name="name" type="text" maxlength="40" autocomplete="off">
+      </label>
+      <label class="field" id="siteGroup">Group
+        <select name="group"></select>
+      </label>
+      <fieldset>
+        <legend>Icon</legend>
+        <div class="segmented">
+          <label><input type="radio" name="icon" value="site"><span>Website</span></label>
+          <label><input type="radio" name="icon" value="letter"><span>Letter</span></label>
+          <label><input type="radio" name="icon" value="image"><span>Image</span></label>
+        </div>
+        <input name="iconFile" type="file" accept="image/*" aria-label="Icon image" hidden>
+      </fieldset>
+      <fieldset>
+        <legend>Color</legend>
+        <div class="swatches" id="siteColors"></div>
+      </fieldset>
+      <div id="siteMove">
+        <span>Position</span>
+        <button class="iconButton" type="button" data-move="-1" data-icon="arrow_back" aria-label="Move earlier" title="Move earlier"></button>
+        <button class="iconButton" type="button" data-move="1" data-icon="arrow_forward" aria-label="Move later" title="Move later"></button>
+      </div>
+      <div class="dialogActions">
+        <button id="siteRemove" class="pill danger" type="button">Remove</button>
+        <span class="spacer"></span>
+        <button id="siteCancel" class="pill" type="button">Cancel</button>
+        <button class="pill filled" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="snackbar" role="status" hidden><span></span><button type="button"></button></div>
+</body>
+</html>

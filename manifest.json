@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Recent Tabs & Sites",
+  "version": "1.0.0",
+  "description": "A new tab page built around the websites you use most, with your open tabs, recently closed tabs and history close by.",
+  "minimum_chrome_version": "125",
+  "permissions": ["tabs", "history", "sessions", "storage", "favicon", "search"],
+  "chrome_url_overrides": { "newtab": "page.html" },
+  "action": {
+    "default_popup": "page.html?popup",
+    "default_title": "Recent Tabs & Sites"
+  },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+R" } }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
